@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#f6faf7">
+  <title>Tìm bạn cùng nhân sinh quan · Làng Thanh Xuân</title>
+  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./trang-chu.css">
+  <script src="./hat.js" defer></script>
+  <script src="./thong-tin-ho-so.js" defer></script>
+  <script src="./tags.js" defer></script>
+  <script src="./khu-vuc.js" defer></script>
+  <script src="./lan-can.js" defer></script>
+  <script src="./ho-so-mau.js" defer></script>
+  <script src="./nhan-sinh-quan.js" defer></script>
+  <script src="./vip.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner shell">
+      <a class="brand" href="./index.html"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span>Làng Thanh Xuân</span></a>
+      <nav class="site-nav" aria-label="Menu chính">
+        <a href="./he-sinh-thai.html">Hệ sinh thái Làng</a>
+        <a href="./quy-lang.html">Quỹ Làng</a>
+        <a href="./index.html#chung-tay">Việc đang cần giúp</a>
+        <a href="./xin-vat-dung-cu.html">Xin/cho vật dụng cũ</a>
+        <a href="./tim-ban.html" aria-current="page">Tìm bạn cùng nhân sinh quan</a>
+      </nav>
+      <a class="header-link" href="./ho-so.html">Hồ sơ của tôi</a>
+    </div>
+  </header>
+  <main class="shell public-profile">
+    <a class="text-link" href="./index.html#weekly-title">← Xem bảng tuần trên trang chủ</a>
+    <a class="text-link match-stats-link" href="./index.html#thong-ke-tim-ban">Xem thống kê tìm bạn ↗</a>
+    <h1>Tìm bạn cùng nhân sinh quan</h1>
+    <section class="panel home-panel member-section match-search" aria-labelledby="search-title">
+      <h2 id="search-title">Tìm người có cùng quan điểm sống</h2>
+      <div id="match-locked" class="match-locked">
+        <p id="match-locked-note">Hoàn thành và lưu hồ sơ để chọn tiêu chí tìm bạn.</p>
+        <a class="button button-primary" id="match-locked-link" href="./ho-so.html">Hoàn thành hồ sơ</a>
+      </div>
+      <form id="match-filters" class="match-filters" hidden>
+        <p id="match-name"></p>
+        <fieldset>
+          <legend>1. Mục tiêu tìm kiếm</legend>
+          <label class="match-field" for="match-primary-goal">Quan trọng nhất (chọn một)
+            <select id="match-primary-goal" required>
+              <option value="">Chọn một mục tiêu</option>
+            </select>
+          </label>
+          <p id="match-secondary-label" class="match-filter-note">Mục tiêu khác (có thể chọn nhiều)</p>
+          <div id="match-secondary-goals" class="match-goal-options" role="group" aria-labelledby="match-secondary-label"></div>
+          <label class="match-field" for="match-gender">Giới tính muốn tìm
+            <select id="match-gender">
+              <option value="">Tất cả</option>
+              <option value="Nam">Nam</option>
+              <option value="Nữ">Nữ</option>
+            </select>
+          </label>
+        </fieldset>
+        <fieldset>
+          <legend>2. Khoảng cách</legend>
+          <label class="match-radio"><input type="radio" name="match-distance" value="ward"> Cùng phường/xã đang sống</label>
+          <label class="match-radio"><input type="radio" name="match-distance" value="nearby" aria-describedby="match-nearby-note"> Cùng phường/xã và khu vực lân cận</label>
+          <label class="match-radio"><input type="radio" name="match-distance" value="city" checked> Miễn ở TP.HCM</label>
+          <p class="match-filter-note" id="match-nearby-note">Ví dụ, từ Nhà Bè có thể tìm thêm các phường thuộc Quận 7, Quận 8, Quận 4 và Quận 1 cũ.</p>
+        </fieldset>
+        <fieldset>
+          <legend>3. Độ tuổi</legend>
+          <div class="match-age-controls">
+            <label class="match-field" for="match-age-direction">Độ tuổi so với anh/chị
+              <select id="match-age-direction">
+                <option value="either">Lớn hoặc nhỏ hơn tối đa</option>
+                <option value="younger">Chỉ bằng tuổi hoặc nhỏ hơn</option>
+                <option value="older">Chỉ bằng tuổi hoặc lớn hơn</option>
+              </select>
+            </label>
+            <label class="match-field" for="match-age-gap">Chênh lệch tối đa (tuổi)
+              <input id="match-age-gap" type="number" min="0" max="10" step="1" inputmode="numeric" placeholder="Mặc định 10" aria-describedby="match-age-preview">
+            </label>
+          </div>
+          <p id="match-age-preview" class="match-filter-note" aria-live="polite"></p>
+        </fieldset>
+        <fieldset>
+          <legend>4. Bổ sung thẻ hồ sơ</legend>
+          <p class="match-filter-note">Đăng ký thêm tag trong hồ sơ cá nhân để gia tăng mức độ phù hợp.</p>
+          <a class="text-link" href="./ho-so.html#tags-title">Thêm tag trong hồ sơ ↗</a>
+        </fieldset>
+        <div class="match-controls">
+          <div>
+            <strong id="match-balance"></strong>
+            <p id="match-allowance"></p>
+            <p class="match-filter-note">Chỉ tính lượt tìm khi có kết quả.</p>
+          </div>
+          <button id="find-friends" type="submit" class="button button-primary" disabled>Tìm bạn miễn phí</button>
+        </div>
+      </form>
+      <p id="match-status" class="feedback" role="status"></p>
+    </section>
+    <section id="match-notice" class="panel home-panel member-section" aria-labelledby="notice-title" hidden>
+      <h2 id="notice-title">Thông báo ghép bạn tuần này</h2>
+      <ul id="match-notice-list" class="profile-skills"></ul>
+    </section>
+    <section id="result-section" class="panel home-panel member-section" aria-labelledby="result-title" hidden>
+      <h2 id="result-title">Kết quả tìm bạn</h2>
+      <ol id="match-results" class="match-list"></ol>
+      <p id="match-results-empty" class="care-description"></p>
+    </section>
+    <section id="vip" class="panel home-panel member-section vip-panel" aria-labelledby="vip-title">
+      <h2 id="vip-title">Đăng ký thành viên VIP</h2>
+      <p>Ủng hộ kinh phí vận hành và phát triển Làng với <strong>10.000 đ/tháng</strong>.</p>
+      <ul class="profile-skills">
+        <li>Chọn tối đa 100 tag trong hồ sơ để tăng cơ hội tìm được người Siêu Hợp</li>
+        <li>5 lượt tìm bạn miễn phí mỗi ngày, sau đó 10 Hạt Lành/lượt</li>
+        <li>Nhận 20 Hạt Lành mỗi 24 giờ</li>
+        <li>Dùng Hạt Lành để đổi suất tham gia workshop, tour du lịch, các buổi offline lớn, nhỏ do Làng tổ chức hoặc vật phẩm quà tặng trong <a class="text-link" href="./quy-lang.html">Quỹ Làng</a></li>
+      </ul>
+      <p id="vip-status" class="vip-status" aria-live="polite"></p>
+      <details class="vip-options">
+        <summary class="button button-primary">Chọn gói VIP</summary>
+        <form id="vip-form" class="match-filters">
+          <fieldset>
+            <legend>Chọn một gói</legend>
+            <label class="match-radio"><input type="radio" name="vip-package" value="quarter" checked> Tối thiểu 3 tháng · 30.000 đ</label>
+            <label class="match-radio"><input type="radio" name="vip-package" value="year"> 1 năm · 100.000 đ</label>
+          </fieldset>
+          <div class="vip-bank">
+            <div>
+              <p><strong>Vietcombank</strong></p>
+              <p>Đào Trọng Thịnh · 9947090090</p>
+              <p id="vip-transfer-note"></p>
+              <p class="match-filter-note">Mã QR dùng để chuyển khoản. Bản demo chưa đối soát ngân hàng. Nếu thử quyền lợi VIP, hãy dùng nút kích hoạt thử.</p>
+            </div>
+            <img id="vip-qr" src="./assets/vip-3-thang.png" alt="VietQR gói VIP 3 tháng, 30.000 đồng" width="228" height="228" loading="lazy">
+          </div>
+          <a id="vip-profile-link" class="text-link" href="./ho-so.html" hidden>Hoàn thành hồ sơ để thử VIP ↗</a>
+          <button id="vip-activate" type="submit" class="button button-secondary" disabled>Kích hoạt thử trên bản demo</button>
+        </form>
+        <p id="vip-feedback" class="feedback" role="status"></p>
+      </details>
+    </section>
+    <footer>Lượt tìm miễn phí làm mới lúc 0:00 giờ TP.HCM. Tài khoản thường có 1 lượt mỗi ngày.</footer>
+  </main>
+</body>
+</html>

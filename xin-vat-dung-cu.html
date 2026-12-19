@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#f6faf7">
+  <title>Xin/cho vật dụng cũ · Làng Thanh Xuân</title>
+  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./trang-chu.css">
+  <script src="./hat.js" defer></script>
+  <script src="./thong-tin-ho-so.js" defer></script>
+  <script src="./bang-vat-dung.js" defer></script>
+  <script src="./xin-vat-dung-cu.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner shell">
+      <a class="brand" href="./index.html"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span>Làng Thanh Xuân</span></a>
+      <nav class="site-nav" aria-label="Menu chính">
+        <a href="./he-sinh-thai.html">Hệ sinh thái Làng</a>
+        <a href="./quy-lang.html">Quỹ Làng</a>
+        <a href="./index.html#chung-tay">Việc đang cần giúp</a>
+        <a href="./xin-vat-dung-cu.html" aria-current="page">Xin/cho vật dụng cũ</a>
+        <a href="./tim-ban.html">Tìm bạn cùng nhân sinh quan</a>
+      </nav>
+      <a class="header-link" href="./ho-so.html">Hồ sơ của tôi</a>
+    </div>
+  </header>
+  <main class="shell items-page">
+    <header class="items-intro">
+      <h1>Xin/cho vật dụng cũ</h1>
+      <p>Đăng xin đồ còn dùng được hoặc chia sẻ vật dụng với người trong Làng.</p>
+      <div class="hero-actions">
+        <a class="button button-secondary" href="#dang-xin">Đăng xin vật dụng</a>
+        <a class="button button-primary" href="#dang-cho">Đăng cho vật dụng</a>
+        <a class="button button-secondary" id="item-fund-shortcut" href="#dang-cho">Tặng Quỹ Làng</a>
+      </div>
+      <nav id="items-roles" aria-label="Đổi ví thử nghiệm" class="items-roles">
+        <a href="./xin-vat-dung-cu.html" id="items-mine">Ví của tôi</a>
+        <a href="./xin-vat-dung-cu.html?vai=nhung" id="items-nhung">Thử vai Hồng Nhung</a>
+      </nav>
+    </header>
+    <section aria-label="Bảng xin và cho vật dụng">
+      <div id="item-board" class="item-board"></div>
+    </section>
+    <section class="panel home-panel item-totals" aria-labelledby="item-totals-title">
+      <h2 id="item-totals-title">Tổng kết xin/cho</h2>
+      <dl class="item-totals-grid" aria-live="polite">
+        <div><dt>Giao dịch thành công</dt><dd id="item-total-completed">0</dd></div>
+        <div><dt>Người đã nhận đồ</dt><dd id="item-total-recipients">0</dd></div>
+        <div><dt>Người đã cho đồ</dt><dd id="item-total-donors">0</dd></div>
+      </dl>
+      <p class="item-byline">Tính các lượt đã xác nhận nhận đồ trên trình duyệt này.</p>
+    </section>
+    <div class="items-layout">
+      <section id="dang-xin" class="panel home-panel item-editor" aria-labelledby="item-form-title">
+        <h2 id="item-form-title">Đăng xin vật dụng</h2>
+        <form id="item-form">
+          <label for="item-description">Bạn cần xin vật dụng gì?</label>
+          <textarea id="item-description" rows="5" placeholder="Ví dụ: Mình cần một chiếc bàn học nhỏ còn chắc chắn cho bé. Mình có thể tự đến lấy." aria-describedby="item-word-count" required></textarea>
+          <div class="item-form-actions">
+            <p id="item-word-count" aria-live="polite">0 / 100 chữ</p>
+            <button id="item-submit" class="button button-primary care-button" type="submit" disabled>Đăng yêu cầu · 100 Hạt</button>
+          </div>
+        </form>
+        <p class="feedback" id="item-status" role="status"></p>
+      </section>
+      <aside class="panel home-panel wallet item-wallet">
+        <h2>Ví Hạt Lành</h2>
+        <dl id="item-wallet"></dl>
+        <p>Tin đăng xin giữ trước 100 Hạt. Khi xin từ tin đăng cho, Quỹ Làng giữ số Hạt chủ món đồ đã đặt, từ 100 đến 500 Hạt. Hạt được chuyển cho người cho khi anh/chị xác nhận đã nhận đồ. Hủy yêu cầu sẽ hoàn số Hạt đã giữ.</p>
+        <p>Không thể giao dịch với một người đã giao dịch với bạn trong vòng một tháng. Quy tắc dùng chung cho giúp việc và cho vật dụng.</p>
+        <a id="item-profile-link" class="text-link" href="./ho-so.html" hidden>Hoàn thiện hồ sơ ↗</a>
+      </aside>
+    </div>
+    <section id="dang-cho" class="panel home-panel item-editor member-section" aria-labelledby="offer-form-title">
+      <h2 id="offer-form-title">Đăng cho vật dụng</h2>
+      <form id="item-offer-form">
+        <label for="offer-title">Tên vật dụng</label>
+        <input id="offer-title" type="text" maxlength="100" required>
+        <label for="offer-description">Tình trạng và mô tả</label>
+        <textarea id="offer-description" rows="3" placeholder="Ví dụ: Máy giặt còn chạy tốt, vỏ có vài vết trầy nhẹ."></textarea>
+        <div class="offer-fields">
+          <div>
+            <label for="offer-destination">Người nhận vật dụng</label>
+            <select id="offer-destination">
+              <option value="members">Cho thành viên trong Làng</option>
+              <option value="fund">Tặng Quỹ Làng</option>
+            </select>
+          </div>
+          <div id="offer-amount-field">
+            <label for="offer-amount">Số Hạt Lành người nhận gửi</label>
+            <input id="offer-amount" type="number" min="100" max="500" step="1" value="100" required>
+          </div>
+          <div>
+            <label for="offer-area">Khu vực nhận</label>
+            <input id="offer-area" type="text" maxlength="120" placeholder="Ví dụ: Xã Nhà Bè" required>
+          </div>
+          <div id="offer-duration-field">
+            <label for="offer-duration">Món đồ có thể nhận đến khi nào?</label>
+            <select id="offer-duration">
+              <option value="open">Đến khi có người nhận</option>
+              <option value="urgent">Cần cho gấp trong tuần</option>
+            </select>
+          </div>
+          <div id="offer-deadline-field" hidden>
+            <label for="offer-deadline">Hạn nhận trong 7 ngày tới</label>
+            <input id="offer-deadline" type="datetime-local" aria-describedby="offer-deadline-note">
+            <p id="offer-deadline-note" class="item-byline">Giờ TP.HCM. Hết hạn, tin sẽ rời mục Đang cho.</p>
+          </div>
+        </div>
+        <p id="offer-fund-note" class="care-description" hidden>Vật dụng tặng được ghi nhận chờ Quỹ Làng tiếp nhận. Anh/chị có thể xem lại trong <a class="text-link" href="./quy-lang.html#fund-donations-title">Quỹ Làng</a>.</p>
+        <label for="offer-photo">Ảnh thực tế của vật dụng (bắt buộc)</label>
+        <input id="offer-photo" type="file" accept="image/jpeg,image/png,image/webp" aria-describedby="offer-photo-note offer-photo-status" required>
+        <p id="offer-photo-note" class="care-description">Chọn ảnh JPG, PNG hoặc WebP, tối đa 10 MB.</p>
+        <p id="offer-photo-status" class="feedback" role="status"></p>
+        <img id="offer-photo-preview" class="item-photo offer-preview" alt="Ảnh vật dụng sắp đăng" hidden>
+        <div class="item-form-actions">
+          <button id="offer-submit" class="button button-primary care-button" type="submit" disabled>Đăng cho vật dụng</button>
+        </div>
+      </form>
+      <p id="offer-status" class="feedback" role="status"></p>
+    </section>
+    <section class="home-section" aria-labelledby="item-requests-title">
+      <div class="section-title"><h2 id="item-requests-title">Yêu cầu của bạn</h2></div>
+      <div id="item-requests"></div>
+    </section>
+    <noscript><p>Bật JavaScript để đăng yêu cầu và dùng Ví Hạt Lành.</p></noscript>
+    <footer>Bản demo · Yêu cầu và giao dịch được lưu trên trình duyệt này.</footer>
+  </main>
+</body>
+</html>

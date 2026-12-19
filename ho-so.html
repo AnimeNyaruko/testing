@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#f6faf7">
+  <title>Chỉnh sửa hồ sơ · Làng Thanh Xuân</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./tags.js" defer></script>
+  <script src="./hat.js" defer></script>
+  <script src="./thong-tin-ho-so.js" defer></script>
+  <script src="./khu-vuc.js" defer></script>
+  <script src="./lan-can.js" defer></script>
+  <script src="./ho-so-mau.js" defer></script>
+  <script src="./nhan-sinh-quan.js" defer></script>
+  <script src="./app.js" defer></script>
+  <script src="./hen-nhom.js" defer></script>
+</head>
+<body id="dau-trang">
+  <header class="site-header">
+    <div class="header-inner shell">
+      <a class="brand" href="./index.html">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+        <span>Làng Thanh Xuân</span>
+      </a>
+      <nav class="site-nav" aria-label="Menu chính">
+        <a href="./he-sinh-thai.html">Hệ sinh thái Làng</a>
+        <a href="./quy-lang.html">Quỹ Làng</a>
+        <a href="./index.html#chung-tay">Việc đang cần giúp</a>
+        <a href="./xin-vat-dung-cu.html">Xin/cho vật dụng cũ</a>
+        <a href="./tim-ban.html">Tìm bạn cùng nhân sinh quan</a>
+      </nav>
+      <a class="header-link" href="#ho-so" aria-current="page">Hồ sơ của tôi</a>
+    </div>
+  </header>
+
+  <main class="shell" id="ho-so">
+    <div class="intro">
+      <div>
+        <h1 id="editor-title">Chỉnh sửa hồ sơ</h1>
+        <p id="invite-registration" hidden></p>
+        <p>Chọn những thẻ nói lên sở thích của bạn và điều bạn đang tìm kiếm.</p>
+      </div>
+      <div class="account-picker">
+        <p id="account-tier">Tài khoản thường</p>
+        <a class="text-link" href="./tim-ban.html#vip">Xem gói VIP ↗</a>
+      </div>
+    </div>
+
+    <noscript><p>Bật JavaScript để chọn thẻ và lưu hồ sơ thử nghiệm.</p></noscript>
+
+    <div class="layout">
+      <div class="profile-fields">
+        <section class="panel editor personal" aria-labelledby="personal-title">
+          <div id="dang-ky" class="registration">
+            <h2 id="personal-title">Đăng ký thành viên Beta</h2>
+            <p><strong>Bản Beta chỉ dành cho thành viên đang sinh sống và làm việc tại TP. Hồ Chí Minh.</strong></p>
+          </div>
+          <div class="personal-fields">
+            <label class="profile-field" for="display-name"><span>Tên hiển thị <span class="required-dot" aria-hidden="true"></span></span>
+              <input id="display-name" type="text" maxlength="70" autocomplete="name" required>
+            </label>
+            <label class="profile-field" for="profile-gender">Giới tính (tùy chọn)
+              <select id="profile-gender" aria-describedby="gender-note">
+                <option value="">Không cung cấp</option>
+                <option value="Nam">Nam</option>
+                <option value="Nữ">Nữ</option>
+                <option value="Khác">Khác</option>
+              </select>
+              <span id="gender-note" class="contact-note">Dùng cho thống kê tìm bạn.</span>
+            </label>
+            <div class="area-fields">
+              <label class="profile-field" for="profile-email"><span>Email nhận thông báo <span class="required-dot" aria-hidden="true"></span></span>
+                <input id="profile-email" type="email" maxlength="254" autocomplete="email" aria-describedby="contact-note" required>
+              </label>
+              <label class="profile-field" for="zalo-phone"><span>Số điện thoại đăng ký Zalo <span class="required-dot" aria-hidden="true"></span></span>
+                <input id="zalo-phone" type="tel" maxlength="22" autocomplete="tel" placeholder="Ví dụ 09xx xxx xxx" aria-describedby="contact-note contact-error" required>
+              </label>
+            </div>
+            <p class="contact-note" id="contact-note">Khi tham gia, vui lòng bật nhận tin nhắn từ người lạ trong phần <a href="https://help.zalo.me/huong-dan/chuyen-muc/bao-mat-va-rieng-tu/chan-tin-nhan-tren-zalo/" target="_blank" rel="noopener noreferrer">Quyền riêng tư của Zalo</a>. Số Zalo chỉ dành cho hai bên sau khi có người nhận giúp.</p>
+            <p class="area-error" id="contact-error" role="status"></p>
+            <fieldset class="birth-fields" aria-describedby="age-note">
+              <legend>Ngày tháng năm sinh</legend>
+              <div class="birth-inputs">
+                <label class="profile-field">Ngày <input id="birth-day" type="number" inputmode="numeric" min="1" max="31" step="1" autocomplete="bday-day" placeholder="Tùy chọn"></label>
+                <label class="profile-field"><span>Tháng <span class="required-dot" aria-hidden="true"></span></span><input id="birth-month" type="number" inputmode="numeric" min="1" max="12" step="1" autocomplete="bday-month" required></label>
+                <label class="profile-field"><span>Năm <span class="required-dot" aria-hidden="true"></span></span><input id="birth-year" type="number" inputmode="numeric" min="1900" step="1" autocomplete="bday-year" required></label>
+              </div>
+              <p id="age-note" aria-live="polite">Bắt buộc có tháng và năm sinh. Độ tuổi tham gia từ 30 đến 60.</p>
+            </fieldset>
+            <div class="profile-field area-picker">
+              <label for="residence-area">Phường, xã đang sống <span class="required-dot" aria-hidden="true"></span></label>
+              <input id="residence-area" type="text" maxlength="80" placeholder="Ví dụ Nhà Bè" autocomplete="off"
+                role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="residence-options" aria-describedby="residence-error" required>
+              <ul class="area-options" id="residence-options" role="listbox" aria-label="Khu vực đang sống" hidden></ul>
+              <p class="area-error" id="residence-error" role="status"></p>
+            </div>
+            <label class="location-check">
+              <input id="beta-confirmed" type="checkbox" required>
+              <span>Tôi đang sống và làm việc tại TP.HCM <span class="required-dot" aria-hidden="true"></span></span>
+            </label>
+          </div>
+        </section>
+        <section class="panel editor avatar-editor" aria-labelledby="avatar-title">
+          <h2 id="avatar-title">Ảnh đại diện</h2>
+          <div class="avatar-layout">
+            <div id="avatar-preview"></div>
+            <div>
+              <p>Ảnh hiển thị theo khung vuông 1:1. Dùng ảnh chính chủ và lưu hồ sơ để nhận 50 Hạt Lành một lần.</p>
+              <label class="profile-field upload-label">Tải ảnh chính chủ
+                <input id="avatar-upload" type="file" accept="image/jpeg,image/png,image/webp">
+              </label>
+              <label class="location-check" id="photo-consent" hidden><input id="photo-confirmed" type="checkbox"> Tôi xác nhận đây là ảnh của mình</label>
+            </div>
+          </div>
+          <fieldset class="avatar-options" id="avatar-options">
+            <legend>Hoặc chọn một ảnh có sẵn</legend>
+          </fieldset>
+          <p class="avatar-feedback" id="avatar-status" role="status"></p>
+        </section>
+      <section class="panel editor" aria-labelledby="tags-title">
+        <div class="editor-heading">
+          <div>
+            <h2 id="tags-title">Thẻ hồ sơ</h2>
+            <p class="profile-reward">Hoàn thành hồ sơ lần đầu được tặng <strong>100 Hạt</strong>.</p>
+            <p>Chọn thẻ để thêm, hoặc bấm × để bỏ thẻ đã chọn.</p>
+            <p>Chọn thẻ <strong>Mục tiêu tìm kiếm</strong> để người có cùng mục tiêu tìm thấy anh/chị.</p>
+          </div>
+          <span class="counter" id="counter" aria-live="polite">0 / 30</span>
+        </div>
+
+        <section class="selected-section" aria-labelledby="selected-title">
+          <h3 id="selected-title">Đã chọn</h3>
+          <p class="empty-selected" id="empty-selected">Thẻ bạn chọn sẽ xuất hiện ở đây.</p>
+          <ul class="chips selected-list" id="selected-tags"></ul>
+        </section>
+
+        <div class="catalog">
+          <label class="search">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></svg>
+            <span class="visually-hidden">Tìm thẻ trong tất cả các nhóm</span>
+            <input id="search" type="search" placeholder="Tìm thẻ, ví dụ đọc sách" autocomplete="off">
+          </label>
+          <div class="category-list" id="categories" role="group" aria-label="Nhóm thẻ"></div>
+          <div class="catalog-heading">
+            <h3 id="category-title">Sở thích</h3>
+            <span class="required-label" id="category-required">Bắt buộc</span>
+          </div>
+          <p class="catalog-note" id="catalog-note" aria-live="polite">Chọn ít nhất 1 thẻ trong nhóm này.</p>
+          <ul class="chips catalog-list" id="available-tags" aria-labelledby="category-title"></ul>
+        </div>
+      </section>
+      <section class="panel editor preferences" aria-labelledby="preferences-title">
+        <h2 id="preferences-title">Chấp nhận đối phương</h2>
+        <p>Chọn những điều bạn có thể chấp nhận ở đối phương. Phần này là tùy chọn và chỉ hiển thị trong hồ sơ chỉnh sửa của bạn.</p>
+        <fieldset class="preferences-list" id="preferences-list"><legend class="visually-hidden">Điều bạn có thể chấp nhận</legend></fieldset>
+      </section>
+      <section class="panel editor preferences" aria-labelledby="group-date-title">
+        <h2 id="group-date-title">Hẹn nhóm lần đầu <span class="required-label">VIP</span></h2>
+        <p>Đăng ký gặp nhóm bạn khác giới. Khi có đủ thành viên có mức độ phù hợp trên 50% và đáp ứng tiêu chí bạn chọn, Làng sẽ tổ chức và thông báo trong nhóm Facebook Làng Thanh Xuân.</p>
+        <a class="text-link" href="https://www.facebook.com/groups/968054172686737/" target="_blank" rel="noopener noreferrer">Xem nhóm Facebook Làng Thanh Xuân ↗</a>
+        <p id="group-date-locked"><a class="text-link" href="./tim-ban.html#vip">Xem gói VIP để đăng ký hẹn nhóm ↗</a></p>
+        <p id="group-date-profile" hidden>Hoàn thành, lưu hồ sơ và chọn giới tính Nam hoặc Nữ để hệ thống tìm bạn khác giới.</p>
+        <form id="group-date-form" class="group-date-form" hidden>
+          <fieldset class="preferences-list group-date-activities">
+            <legend>Chọn một hoặc nhiều hoạt động</legend>
+            <label class="location-check"><input type="checkbox" name="activity" value="tour"> Tour du lịch cuối tuần</label>
+            <label class="location-check"><input type="checkbox" name="activity" value="nearby"> Buổi offline của Làng tại quận mình ở và khu vực lân cận</label>
+            <label class="location-check"><input type="checkbox" name="activity" value="film"> Đi xem phim và đi ăn</label>
+          </fieldset>
+          <div class="area-fields">
+            <label class="profile-field">Mục tiêu kết nối
+              <select id="group-date-goal"><option value="">Mọi mục tiêu</option></select>
+            </label>
+            <label class="profile-field">Chênh lệch tuổi tối đa
+              <input id="group-date-age" type="number" min="0" max="10" step="1" value="10" required>
+            </label>
+          </div>
+          <button class="finish" type="submit">Lưu đăng ký hẹn nhóm</button>
+          <p id="group-date-status" role="status"></p>
+        </form>
+      </section>
+      </div>
+
+      <aside class="panel completion" aria-labelledby="completion-title">
+        <span class="completion-mark" aria-hidden="true">✦</span>
+        <h2 id="completion-title">Hoàn thiện hồ sơ</h2>
+        <p id="plan-limit">Tài khoản thường chọn tối đa 30 thẻ.</p>
+        <div class="progress-heading"><span>Tiến độ</span><span id="progress-label">0/5</span></div>
+        <progress id="progress" value="0" max="5" aria-label="Số điều kiện đã đạt"></progress>
+        <ul class="requirements">
+          <li id="personal-check"><span class="check" aria-hidden="true"></span><span>Đủ thông tin cá nhân, email, Zalo và ảnh</span><span class="visually-hidden" id="personal-status">Chưa đạt</span></li>
+          <li id="minimum-check"><span class="check" aria-hidden="true"></span><span>Chọn ít nhất 30 thẻ</span><span class="requirement-count" id="minimum-count">0/30</span></li>
+          <li id="work-check"><span class="check" aria-hidden="true"></span><span>Có thẻ Nghề nghiệp</span><span class="visually-hidden" id="work-status">Chưa đạt</span></li>
+          <li id="interest-check"><span class="check" aria-hidden="true"></span><span>Có thẻ Sở thích</span><span class="visually-hidden" id="interest-status">Chưa đạt</span></li>
+          <li id="goal-check"><span class="check" aria-hidden="true"></span><span>Có thẻ Mục tiêu tìm kiếm</span><span class="visually-hidden" id="goal-status">Chưa đạt</span></li>
+        </ul>
+        <button class="finish" id="finish" type="button" disabled>Hoàn thành hồ sơ <span aria-hidden="true">→</span></button>
+        <a class="profile-public-link" id="public-preview" href="./thanh-vien.html" hidden>Xem hồ sơ công khai ↗</a>
+        <p class="save-status" id="save-status" role="status"></p>
+      </aside>
+    </div>
+    <footer>Bản demo · Dữ liệu thử nghiệm được lưu trên trình duyệt này.</footer>
+  </main>
+</body>
+</html>

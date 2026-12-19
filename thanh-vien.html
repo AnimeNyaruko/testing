@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#f6faf7">
+  <title>Hồ sơ thành viên · Làng Thanh Xuân</title>
+  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./trang-chu.css">
+  <script src="./hat.js" defer></script>
+  <script src="./thong-tin-ho-so.js" defer></script>
+  <script src="./tags.js" defer></script>
+  <script src="./ho-so-mau.js" defer></script>
+  <script src="./lich-su-giup.js" defer></script>
+  <script src="./thanh-vien.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner shell">
+      <a class="brand" href="./index.html"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span>Làng Thanh Xuân</span></a>
+      <nav class="site-nav" aria-label="Menu chính">
+        <a href="./he-sinh-thai.html">Hệ sinh thái Làng</a>
+        <a href="./quy-lang.html">Quỹ Làng</a>
+        <a data-nav="help" href="./index.html#chung-tay">Việc đang cần giúp</a>
+        <a href="./xin-vat-dung-cu.html">Xin/cho vật dụng cũ</a>
+        <a data-nav="friends" href="./tim-ban.html">Tìm bạn cùng nhân sinh quan</a>
+      </nav>
+      <a class="header-link" href="./ho-so.html">Hồ sơ của tôi</a>
+    </div>
+  </header>
+  <main class="shell public-profile">
+    <a class="text-link" id="profile-return" href="./index.html#chung-tay"><span aria-hidden="true">←</span> Về danh sách việc</a>
+    <section class="panel public-profile-header" aria-labelledby="member-title">
+      <div id="member-avatar"></div>
+      <div>
+        <h1 id="member-title">Hồ sơ thành viên</h1>
+        <p id="member-occupation" hidden></p>
+      </div>
+    </section>
+    <dl class="profile-location" id="member-location" hidden></dl>
+    <section id="invitation-panel" class="panel home-panel member-section" aria-labelledby="invitation-title" hidden>
+      <h2 id="invitation-title">Tham gia Làng Thanh Xuân</h2>
+      <p id="invitation-id" class="care-description"></p>
+      <a class="button button-primary" id="invitation-join" href="./ho-so.html">Tham gia thử qua lời mời</a>
+    </section>
+    <a id="share-profile" class="text-link" href="./thanh-vien.html" hidden>Mở link hồ sơ giới thiệu ↗</a>
+    <div class="profile-stats" id="member-stats" hidden></div>
+    <section id="member-tags" class="panel home-panel member-section" aria-labelledby="member-tags-title" hidden>
+      <h2 id="member-tags-title">Thẻ hồ sơ</h2>
+      <ul class="chips"></ul>
+    </section>
+    <section id="dang-giup" class="member-section" aria-labelledby="active-help-title" hidden>
+      <h2 id="active-help-title"></h2>
+      <div id="active-help-list"></div>
+    </section>
+    <section id="member-requests" class="panel home-panel member-section" aria-labelledby="member-work-title" hidden>
+      <h2 id="member-work-title">Việc đang cần giúp</h2>
+      <ul id="member-jobs" class="help-jobs"></ul>
+      <p class="feedback" id="member-status" role="status"></p>
+    </section>
+    <div id="member-care" hidden></div>
+    <p id="profile-empty" class="profile-location" hidden>Chưa có hồ sơ để hiển thị.</p>
+    <noscript><p>Bật JavaScript để xem hồ sơ này.</p></noscript>
+    <footer>Bản demo · Lượt nhận giúp được lưu trên trình duyệt này.</footer>
+  </main>
+</body>
+</html>

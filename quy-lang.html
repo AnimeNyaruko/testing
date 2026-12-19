@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#f6faf7">
+  <title>Quỹ Làng · Làng Thanh Xuân</title>
+  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./trang-chu.css">
+  <script src="./hat.js" defer></script>
+  <script src="./quy-lang.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner shell">
+      <a class="brand" href="./index.html"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span>Làng Thanh Xuân</span></a>
+      <nav class="site-nav" aria-label="Menu chính">
+        <a href="./he-sinh-thai.html">Hệ sinh thái Làng</a>
+        <a href="./quy-lang.html" aria-current="page">Quỹ Làng</a>
+        <a href="./index.html#chung-tay">Việc đang cần giúp</a>
+        <a href="./xin-vat-dung-cu.html">Xin/cho vật dụng cũ</a>
+        <a href="./tim-ban.html">Tìm bạn cùng nhân sinh quan</a>
+      </nav>
+      <a class="header-link" href="./ho-so.html">Hồ sơ của tôi</a>
+    </div>
+  </header>
+  <main class="shell fund-page">
+    <header class="fund-header">
+      <div>
+        <h1>Quỹ Làng</h1>
+        <p>Đổi Hạt Lành lấy quà tặng, học bổng, voucher đối tác và suất tham gia các hoạt động của Làng.</p>
+        <a class="button button-secondary" href="./xin-vat-dung-cu.html?tang=quy#dang-cho">Tặng vật dụng cho Quỹ Làng</a>
+      </div>
+      <aside class="panel home-panel wallet" aria-label="Ví Hạt Lành">
+        <p>Hạt Lành khả dụng</p>
+        <p class="wallet-balance"><strong id="fund-balance" aria-live="polite">0</strong> Hạt</p>
+        <a class="text-link" id="fund-vip-link" href="./tim-ban.html#vip">Đăng ký VIP để đổi quà ↗</a>
+        <p id="fund-vip-status" class="vip-status" hidden></p>
+      </aside>
+    </header>
+    <figure class="fund-illustration">
+      <img src="./assets/qua-tang-quy-lang.jpg" width="1320" height="880" alt="Hình minh họa hai phiếu đổi Hạt Lành, một cho chuyến đi biển và một cho workshop.">
+    </figure>
+    <section class="home-section" aria-labelledby="fund-rewards-title">
+      <div class="section-title">
+        <h2 id="fund-rewards-title">Đổi Hạt Lành</h2>
+        <p>Danh mục và lượt đổi dưới đây dùng để thử trên bản demo.</p>
+        <p class="feedback" id="fund-feedback" role="status" tabindex="-1"></p>
+      </div>
+      <div class="directory-grid" id="fund-rewards"></div>
+    </section>
+    <div class="community-grid fund-history">
+      <section class="panel home-panel" aria-labelledby="fund-history-title">
+        <h2 id="fund-history-title">Quà đã đổi</h2>
+        <ul id="fund-history" class="item-board-requests"></ul>
+        <p class="care-description" id="fund-history-empty">Anh/chị chưa đổi quà.</p>
+      </section>
+      <section class="panel home-panel" aria-labelledby="fund-donations-title">
+        <h2 id="fund-donations-title">Vật dụng đã gửi tặng</h2>
+        <ul id="fund-donations" class="item-board-requests"></ul>
+        <p class="care-description" id="fund-donations-empty">Anh/chị chưa gửi tặng vật dụng.</p>
+      </section>
+    </div>
+    <footer>Bản demo · Lịch sử lưu trên trình duyệt này.</footer>
+  </main>
+</body>
+</html>

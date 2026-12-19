@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#f6faf7">
+  <title>Trang chủ · Làng Thanh Xuân</title>
+  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./trang-chu.css">
+  <script src="./hat.js" defer></script>
+  <script src="./trang-chu.js" defer></script>
+  <script src="./lich-su-giup.js" defer></script>
+  <script src="./thong-tin-ho-so.js" defer></script>
+  <script src="./tags.js" defer></script>
+  <script src="./ho-so-mau.js" defer></script>
+  <script src="./nhan-sinh-quan.js" defer></script>
+  <script src="./bang-vat-dung.js" defer></script>
+</head>
+<body id="dau-trang">
+  <header class="site-header">
+    <div class="header-inner shell">
+      <a class="brand" href="./index.html" aria-current="page"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span>Làng Thanh Xuân</span></a>
+      <nav class="site-nav" aria-label="Menu chính">
+        <a href="./he-sinh-thai.html">Hệ sinh thái Làng</a>
+        <a href="./quy-lang.html">Quỹ Làng</a>
+        <a data-nav="help" href="#chung-tay">Việc đang cần giúp</a>
+        <a data-nav="items" href="./xin-vat-dung-cu.html">Xin/cho vật dụng cũ</a>
+        <a data-nav="friends" href="./tim-ban.html">Tìm bạn cùng nhân sinh quan</a>
+      </nav>
+      <a class="header-link" href="./ho-so.html">Hồ sơ của tôi</a>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="hero" aria-labelledby="home-title">
+      <div class="hero-copy">
+        <h1 id="home-title">Vào là người lạ, ở lại là người thân</h1>
+        <p>Làng Thanh Xuân là nơi các ba mẹ đơn thân không còn sợ đánh mất thanh xuân vì có nhiều thời gian cho bản thân hơn.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#chung-tay">Việc đang cần giúp <span aria-hidden="true">↗</span></a>
+          <a class="button button-secondary" href="./ho-so.html#dang-ky">Đăng ký Beta</a>
+        </div>
+      </div>
+      <div class="hero-image">
+        <img src="./assets/trang-chu-lang-thanh-xuan.jpg" alt="Tranh minh họa bốn thành viên Làng trò chuyện bên bàn trà trong một căn hộ ở Sài Gòn" width="1320" height="880" fetchpriority="high">
+      </div>
+    </section>
+
+    <section class="home-section community" id="he-sinh-thai" aria-labelledby="community-title">
+      <div class="section-title">
+        <h2 id="community-title">Ví Hạt và bảng xếp hạng</h2>
+        <p>Thành viên nhận Hạt khi hoàn thiện hồ sơ, nhận Hạt hằng ngày hoặc giới thiệu bạn bè. Với việc cần giúp, Hạt gắn với yêu cầu cụ thể đã có người nhận giúp.</p>
+      </div>
+      <div class="community-grid">
+        <article class="panel home-panel wallet" aria-labelledby="wallet-title">
+          <div class="wallet-head">
+            <div><h3 id="wallet-title">Ví Hạt của bạn</h3><p class="wallet-balance"><strong id="balance" aria-live="polite">0</strong> Hạt</p></div>
+            <span class="seed-icon" aria-hidden="true">✦</span>
+          </div>
+          <p class="wallet-intro" id="welcome-info">Hoàn thiện hồ sơ lần đầu để nhận 100 Hạt.</p>
+          <a class="text-link" id="profile-link" href="./ho-so.html">Đi tới hồ sơ <span aria-hidden="true">↗</span></a>
+          <div class="daily-reward">
+            <div><h4>Nhận Hạt mỗi 24 giờ</h4><p id="daily-status">Hoàn thiện hồ sơ để bắt đầu. Hạt không cộng dồn.</p></div>
+            <button id="daily-reward" class="button button-primary" type="button" disabled>Nhận 10 Hạt Lành</button>
+          </div>
+          <p id="wallet-vip-status" class="vip-status" hidden></p>
+          <div class="referral-task">
+            <h4>Giới thiệu bạn bè (+100 Hạt/bạn)</h4>
+            <details class="referral-guide">
+              <summary>Hướng dẫn</summary>
+              <p>Thưởng khi bạn mới hoàn thành hồ sơ qua link của bạn.</p>
+              <p>Lượt 1–10: 100 Hạt/bạn · Lượt 11–49: 50 Hạt/bạn · Từ lượt 50: 10 Hạt/bạn</p>
+            </details>
+            <p id="referral-summary">Hoàn thành hoặc lưu lại hồ sơ để lấy mã giới thiệu.</p>
+            <div class="referral-link" id="referral-tools" hidden>
+              <label class="visually-hidden" for="referral-url">Link hồ sơ giới thiệu</label>
+              <input id="referral-url" type="url" readonly>
+              <button class="button button-secondary" id="copy-referral" type="button">Sao chép link</button>
+            </div>
+          </div>
+          <p class="feedback" id="wallet-status" role="status"></p>
+        </article>
+
+        <article class="panel home-panel leaderboard" aria-labelledby="leaderboard-title">
+          <h3 id="leaderboard-title">Top người giúp đỡ</h3>
+          <p>Xếp theo số Hạt Lành hiện có.</p>
+          <ol id="leaderboard" class="rank-list"></ol>
+        </article>
+      </div>
+    </section>
+
+    <section class="home-section" id="chung-tay" aria-labelledby="requests-title">
+      <div class="section-title">
+        <h2 id="requests-title">Việc đang cần giúp</h2>
+        <p>Chọn việc phù hợp với khả năng và thời gian của bạn.</p>
+      </div>
+      <div class="help-grid" id="help-requests"></div>
+      <details class="more-requests" id="more-help-requests">
+        <summary>Xem thêm việc cần giúp</summary>
+        <div class="help-grid" id="extra-help-requests"></div>
+      </details>
+    </section>
+
+    <section class="home-section" id="dan-lang-giup-nhau" aria-labelledby="care-community-title">
+      <div class="section-title community-stories-heading">
+        <h2 id="care-community-title">Dân làng đang giúp nhau điều gì</h2>
+        <a class="text-link" href="./dang-giup-nhau.html">Xem trang hoạt động ↗</a>
+      </div>
+      <figure class="community-illustration">
+        <img src="./assets/dan-lang-giup-nhau.jpg" width="1320" height="880" loading="lazy" alt="Một phụ nữ phụ việc nhà và hai người thợ thay bóng đèn, sửa máy lạnh trong căn hộ.">
+        <figcaption>Ảnh minh họa</figcaption>
+      </figure>
+      <div id="care-community" class="community-stories" data-heading-level="3"></div>
+    </section>
+
+    <section class="home-section" id="vat-dung-cu" aria-labelledby="home-items-title">
+      <div class="section-title inline-actions">
+        <div>
+          <h2 id="home-items-title">Xin/cho vật dụng cũ</h2>
+          <p>Tìm đồ còn dùng được hoặc cho lại món đồ anh/chị không còn dùng.</p>
+        </div>
+        <a class="text-link" href="./xin-vat-dung-cu.html">Xem tất cả và đăng tin ↗</a>
+      </div>
+      <div id="home-item-board" class="item-board"></div>
+    </section>
+
+    <section class="home-section connections" id="ket-noi" aria-labelledby="connections-title">
+      <div>
+        <h2 id="connections-title">Tìm bạn cùng nhân sinh quan</h2>
+        <p>Chia sẻ điều bạn quan tâm và mục tiêu tìm kiếm qua các tag trong hồ sơ.</p>
+      </div>
+      <a class="button button-primary" href="./tim-ban.html">Tìm bạn ngay <span aria-hidden="true">↗</span></a>
+    </section>
+    <section id="match-notice" class="panel home-panel member-section" aria-labelledby="notice-title" hidden>
+      <h2 id="notice-title">Thông báo ghép bạn tuần này</h2>
+      <ul id="match-notice-list" class="profile-skills"></ul>
+    </section>
+    <section class="home-section" aria-labelledby="weekly-title">
+      <div class="section-title">
+        <h2 id="weekly-title">Những người cùng nhân sinh quan tuần này</h2>
+        <p id="weekly-date"></p>
+      </div>
+      <div class="community-grid">
+        <article class="panel home-panel match-board">
+          <h3>Top 10 hợp nhân sinh quan (&gt;50%)</h3>
+          <ol id="weekly-top" class="match-list"></ol>
+          <p id="weekly-top-empty" class="care-description"></p>
+          <details id="weekly-top-more" class="more-requests" hidden>
+            <summary>Xem thêm cặp phù hợp</summary>
+            <ol id="weekly-top-rest" class="match-list" start="6"></ol>
+          </details>
+        </article>
+        <article class="panel home-panel match-board match-special">
+          <h3>Siêu Hợp (&gt;80%)</h3>
+          <ol id="weekly-special" class="match-list"></ol>
+          <p id="weekly-special-empty" class="care-description"></p>
+        </article>
+      </div>
+    </section>
+    <section class="home-section" id="thong-ke-tim-ban" aria-labelledby="match-stats-title">
+      <div class="section-title">
+        <h2 id="match-stats-title">Thống kê tìm bạn</h2>
+        <p><strong id="match-user-total" class="match-user-total" aria-live="polite">0</strong> thành viên đã dùng chức năng tìm kiếm.</p>
+        <p id="match-stats-empty">Chưa có lượt tìm kiếm. <a class="text-link" href="./tim-ban.html">Thử tìm bạn ↗</a></p>
+      </div>
+      <div class="match-stats-grid">
+        <article class="panel home-panel">
+          <h3>Giới tính</h3>
+          <ul class="match-stat-list" id="match-gender-stats"></ul>
+        </article>
+        <article class="panel home-panel">
+          <h3>Độ tuổi</h3>
+          <ul class="match-stat-list" id="match-age-stats"></ul>
+        </article>
+        <article class="panel home-panel">
+          <h3>Nghề nghiệp</h3>
+          <ul class="match-stat-list" id="match-work-stats"></ul>
+          <p id="match-work-empty" class="care-description">Chưa có dữ liệu.</p>
+        </article>
+      </div>
+    </section>
+    <noscript><p>Bật JavaScript để thử Ví Hạt, nhiệm vụ và gửi Hạt.</p></noscript>
+    <footer>Bản demo · Yêu cầu, lượt nhận giúp và Ví Hạt chỉ dùng để thử trên trình duyệt này.</footer>
+  </main>
+</body>
+</html>
